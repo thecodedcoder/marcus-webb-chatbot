@@ -1,0 +1,20 @@
+{
+  "name": "marcus-webb-real-estate-chatbot",
+  "version": "1.0.0",
+  "description": "AI-powered customer support chatbot for Marcus Webb Real Estate, Atlanta. Built with Node.js, Express, and the Groq API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^4.18.2",
+    "groq-sdk": "^0.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Gbolahan Akande",
+  "license": "MIT"
+}

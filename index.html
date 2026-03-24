@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcus Webb Real Estate | Atlanta, Georgia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Variables ──────────────────────────────────────────────────────── */
+    :root {
+      --navy:       #0f1f38;
+      --navy-mid:   #1a3054;
+      --gold:       #c8962e;
+      --gold-light: #e8b84b;
+      --cream:      #f7f3ee;
+      --warm-white: #fdfaf6;
+      --text-dark:  #1a1a1a;
+      --text-mid:   #4a4a4a;
+      --text-light: #888;
+      --border:     #e2d9ce;
+      --shadow:     0 4px 24px rgba(15,31,56,0.10);
+      --shadow-lg:  0 12px 48px rgba(15,31,56,0.18);
+    }
+
+    /* ── Reset ──────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15,31,56,0.97);
+      backdrop-filter: blur(8px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      border-bottom: 1px solid rgba(200,150,46,0.2);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.75);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── Hero ───────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(15,31,56,0.88) 0%, rgba(15,31,56,0.55) 60%, rgba(15,31,56,0.3) 100%),
+        url('https://images.unsplash.com/photo-1567684014761-b65e2e59b9eb?w=1800&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 5%;
+      padding-top: 68px;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(247,243,238,0.80);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(247,243,238,0.5);
+      color: var(--cream);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(200,150,46,0.08); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem; left: 5%;
+      display: flex; gap: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1s forwards;
+    }
+    .stat-item { text-align: left; }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.6);
+      margin-top: 0.25rem;
+    }
+    .hero { position: relative; }
+
+    /* ── Section Shared ─────────────────────────────────────────────────── */
+    section { padding: 6rem 5%; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; }
+    .section-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Listings ───────────────────────────────────────────────────────── */
+    .listings-section { background: var(--cream); }
+    .listings-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .listing-card {
+      background: var(--warm-white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .listing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .listing-img {
+      height: 220px;
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .listing-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .listing-card:hover .listing-img img { transform: scale(1.04); }
+    .listing-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+    }
+    .listing-price-tag {
+      position: absolute; bottom: 1rem; right: 1rem;
+      background: rgba(15,31,56,0.92);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+    }
+    .listing-body { padding: 1.5rem; }
+    .listing-neighbourhood {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .listing-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .listing-specs {
+      display: flex; gap: 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .spec {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+    }
+    .spec-icon { color: var(--gold); font-size: 0.9rem; }
+    .listing-highlights {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── About ──────────────────────────────────────────────────────────── */
+    .about-section {
+      background: var(--navy);
+      color: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-section .section-title { color: var(--cream); }
+    .about-section .section-sub { color: rgba(247,243,238,0.72); }
+    .about-section .divider { background: var(--gold); }
+    .about-section .section-eyebrow { color: var(--gold-light); }
+    .about-credentials {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .credential {
+      padding: 1.25rem;
+      border: 1px solid rgba(200,150,46,0.25);
+      border-radius: 3px;
+    }
+    .credential-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .credential-label {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(247,243,238,0.6);
+      margin-top: 0.3rem;
+    }
+    .about-img-frame {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .about-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -10px -10px 10px 10px;
+      border: 1px solid rgba(200,150,46,0.3);
+      border-radius: 4px;
+      z-index: 0;
+    }
+    .about-img-frame img {
+      width: 100%; height: 480px; object-fit: cover;
+      border-radius: 4px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Neighbourhoods ─────────────────────────────────────────────────── */
+    .neighbourhoods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .neighbourhood-card {
+      padding: 2rem 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .neighbourhood-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .nc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .nc-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .nc-desc {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── Contact strip ──────────────────────────────────────────────────── */
+    .contact-strip {
+      background: var(--navy-mid);
+      padding: 3rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .contact-strip-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+    .contact-strip-text em { font-style: italic; color: var(--gold-light); }
+    .contact-strip-details { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .contact-item { display: flex; align-items: center; gap: 0.75rem; }
+    .contact-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(200,150,46,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .contact-detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.5);
+    }
+    .contact-detail-value {
+      font-size: 0.88rem;
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(200,150,46,0.15);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--gold); }
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(247,243,238,0.4);
+    }
+
+    /* ── Chat Widget ────────────────────────────────────────────────────── */
+    #chat-bubble {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(200,150,46,0.45);
+      z-index: 999;
+      transition: transform 0.25s, background 0.2s;
+    }
+    #chat-bubble:hover { transform: scale(1.08); background: var(--gold-light); }
+    #chat-bubble.is-open { background: var(--navy); color: var(--cream); }
+
+    #chat-window {
+      position: fixed;
+      bottom: 6.5rem; right: 2rem;
+      width: 380px;
+      max-height: 580px;
+      background: var(--warm-white);
+      border-radius: 12px;
+      box-shadow: 0 16px 64px rgba(15,31,56,0.22);
+      display: flex; flex-direction: column;
+      z-index: 998;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), opacity 0.22s ease;
+    }
+    #chat-window.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Chat header */
+    .chat-header {
+      background: var(--navy);
+      padding: 1.1rem 1.25rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      flex-shrink: 0;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .chat-header-info { flex: 1; }
+    .chat-header-name {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .chat-header-status {
+      font-size: 0.7rem;
+      color: rgba(247,243,238,0.55);
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4caf50;
+      flex-shrink: 0;
+    }
+    .chat-close {
+      background: none; border: none; cursor: pointer;
+      color: rgba(247,243,238,0.5);
+      font-size: 1.1rem;
+      transition: color 0.2s;
+      padding: 0.25rem;
+    }
+    .chat-close:hover { color: var(--cream); }
+
+    /* Messages area */
+    #chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex; flex-direction: column;
+      gap: 0.75rem;
+      scroll-behavior: smooth;
+    }
+    #chat-messages::-webkit-scrollbar { width: 4px; }
+    #chat-messages::-webkit-scrollbar-track { background: transparent; }
+    #chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .msg {
+      max-width: 85%;
+      display: flex; flex-direction: column;
+      gap: 0.2rem;
+    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot  { align-self: flex-start; align-items: flex-start; }
+    .msg-bubble {
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .msg.user .msg-bubble {
+      background: var(--navy);
+      color: var(--cream);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .msg-bubble {
+      background: white;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .msg-time {
+      font-size: 0.66rem;
+      color: var(--text-light);
+      padding: 0 0.25rem;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      align-self: flex-start;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      border-bottom-left-radius: 4px;
+      padding: 0.75rem 1rem;
+      display: flex; gap: 4px; align-items: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .typing-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text-light);
+      animation: bounce 1.2s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Chat input */
+    .chat-input-area {
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--border);
+      display: flex; gap: 0.6rem;
+      flex-shrink: 0;
+      background: white;
+    }
+    #chat-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: var(--warm-white);
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.4;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+    #chat-input:focus { border-color: var(--gold); }
+    #chat-input::placeholder { color: var(--text-light); }
+    #chat-send {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+      align-self: flex-end;
+    }
+    #chat-send:hover { background: var(--gold-light); transform: scale(1.06); }
+    #chat-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Quick replies */
+    .quick-replies {
+      padding: 0 1.25rem 0.75rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .quick-reply-btn {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .quick-reply-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ── Animations ─────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-frame { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      #chat-window { width: calc(100vw - 2rem); right: 1rem; bottom: 5.5rem; }
+      #chat-bubble { bottom: 1.5rem; right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-logo">Marcus Webb <span>Real Estate</span></div>
+    <ul class="nav-links">
+      <li><a href="#listings">Listings</a></li>
+      <li><a href="#neighbourhoods">Neighbourhoods</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Schedule a Call</a>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Atlanta Residential Real Estate</p>
+      <h1>Find Your <em>Home</em> in the Heart of Atlanta</h1>
+      <p class="hero-sub">
+        Six years of Atlanta market expertise, one agent fully dedicated to your search. From Buckhead to Grant Park, I know this city.
+      </p>
+      <div class="hero-actions">
+        <a href="#listings" class="btn-primary">View Active Listings</a>
+        <a href="#about" class="btn-outline">How I Work</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Years in Atlanta</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">140+</div>
+        <div class="stat-label">Homes Closed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Neighbourhoods</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Active Listings ── -->
+  <section class="listings-section" id="listings">
+    <div class="listings-header">
+      <div>
+        <p class="section-eyebrow">Current Inventory</p>
+        <h2 class="section-title">Active <em>Listings</em></h2>
+      </div>
+      <div class="divider" style="margin:0"></div>
+    </div>
+    <div class="listings-grid">
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=75" alt="142 Peachtree Hills Ave" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$649,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Buckhead</p>
+          <p class="listing-address">142 Peachtree Hills Ave</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 4 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 3 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 2,800 sqft</span>
+          </div>
+          <p class="listing-highlights">Updated kitchen, private backyard, top-rated school district, two-car garage</p>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=75" alt="87 Moreland Ave SE" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$389,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Grant Park</p>
+          <p class="listing-address">87 Moreland Ave SE</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 3 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 2 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 1,650 sqft</span>
+          </div>
+          <p class="listing-highlights">Historic Craftsman bungalow, original hardwood floors, walkable neighbourhood, large front porch</p>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=75" alt="310 West Paces Ferry Rd" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$525,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Buckhead</p>
+          <p class="listing-address">310 West Paces Ferry Rd</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 3 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 2.5 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 2,100 sqft</span>
+          </div>
+          <p class="listing-highlights">Gated community, rooftop terrace, walking distance to Buckhead Village</p>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="55 Clairemont Ave" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$415,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Decatur</p>
+          <p class="listing-address">55 Clairemont Ave</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 3 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 2 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 1,900 sqft</span>
+          </div>
+          <p class="listing-highlights">Award-winning Decatur City Schools, walkable to downtown Decatur, renovated bathrooms</p>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=75" alt="920 Piedmont Ave NE" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$345,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Midtown</p>
+          <p class="listing-address">920 Piedmont Ave NE</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 2 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 2 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 1,150 sqft</span>
+          </div>
+          <p class="listing-highlights">High-rise with city views, concierge, gym, steps from Piedmont Park and the BeltLine</p>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" alt="203 Roswell Rd" loading="lazy" />
+          <span class="listing-badge">Active</span>
+          <span class="listing-price-tag">$785,000</span>
+        </div>
+        <div class="listing-body">
+          <p class="listing-neighbourhood">Sandy Springs</p>
+          <p class="listing-address">203 Roswell Rd</p>
+          <div class="listing-specs">
+            <span class="spec"><span class="spec-icon">🛏</span> 5 BR</span>
+            <span class="spec"><span class="spec-icon">🚿</span> 4 BA</span>
+            <span class="spec"><span class="spec-icon">📐</span> 3,600 sqft</span>
+          </div>
+          <p class="listing-highlights">Large lot, three-car garage, finished basement, excellent Sandy Springs schools</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div>
+        <p class="section-eyebrow">About Marcus</p>
+        <h2 class="section-title">One Agent.<br><em>Your Full Attention.</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub">
+          I am a solo agent, and I keep it that way deliberately. When you work with me, you get me, not a junior team member, not an assistant, not a call centre. Every tour, every negotiation, every question gets my direct attention.
+        </p>
+        <p class="section-sub" style="margin-top:1rem">
+          I have been focused on Atlanta residential real estate for six years. I know these neighbourhoods from the school catchment lines to the weekend farmers markets. That knowledge is what I bring to every client.
+        </p>
+        <div class="about-credentials">
+          <div class="credential">
+            <div class="credential-number">140+</div>
+            <div class="credential-label">Residential transactions</div>
+          </div>
+          <div class="credential">
+            <div class="credential-number">6 yrs</div>
+            <div class="credential-label">Atlanta market focus</div>
+          </div>
+          <div class="credential">
+            <div class="credential-number">5</div>
+            <div class="credential-label">Core neighbourhoods</div>
+          </div>
+          <div class="credential">
+            <div class="credential-number">30+</div>
+            <div class="credential-label">Relocation clients served</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-frame">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=75" alt="Marcus Webb, Atlanta Real Estate Agent" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Neighbourhoods ── -->
+  <section id="neighbourhoods">
+    <p class="section-eyebrow">Know Your City</p>
+    <h2 class="section-title">Atlanta <em>Neighbourhoods</em></h2>
+    <p class="section-sub">Every area of Atlanta has a distinct personality. Here is where I focus.</p>
+    <div class="neighbourhoods-grid">
+      <div class="neighbourhood-card">
+        <div class="nc-name">Buckhead</div>
+        <div class="nc-tag">Luxury &amp; Prestige</div>
+        <p class="nc-desc">Atlanta's most upscale address. Luxury condos, gated estates, top private schools, and premier shopping. From $400k to multi-million.</p>
+      </div>
+      <div class="neighbourhood-card">
+        <div class="nc-name">Midtown</div>
+        <div class="nc-tag">Urban &amp; Walkable</div>
+        <p class="nc-desc">Atlanta's cultural heartbeat. Piedmont Park, the BeltLine, arts venues, and restaurant row. Ideal for professionals who want to walk everywhere.</p>
+      </div>
+      <div class="neighbourhood-card">
+        <div class="nc-name">Decatur</div>
+        <div class="nc-tag">Families &amp; Community</div>
+        <p class="nc-desc">An independent city within Atlanta. Award-winning schools, thriving downtown, strong neighbourhood feel. One of the most in-demand family destinations.</p>
+      </div>
+      <div class="neighbourhood-card">
+        <div class="nc-name">Sandy Springs</div>
+        <div class="nc-tag">Suburbs &amp; Space</div>
+        <p class="nc-desc">Established northern suburb with excellent schools, larger lots, and easy Perimeter employment access. Popular with out-of-state relocators.</p>
+      </div>
+      <div class="neighbourhood-card">
+        <div class="nc-name">Grant Park</div>
+        <div class="nc-tag">Character &amp; History</div>
+        <p class="nc-desc">Historic Craftsman bungalows, Zoo Atlanta, and one of the city's most passionate neighbourhood communities. Great entry point for Atlanta homeownership.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Strip ── -->
+  <div class="contact-strip" id="contact">
+    <p class="contact-strip-text">Ready to find your<br><em>Atlanta home?</em></p>
+    <div class="contact-strip-details">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">Call or Text</div>
+          <div class="contact-detail-value">(404) 555-0192</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value">marcus@marcuswebbhomes.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-detail-label">Office Hours</div>
+          <div class="contact-detail-value">Mon–Sat, 8am–7pm EST</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-logo">Marcus Webb <span>Real Estate</span></div>
+    <p>Licensed Georgia Real Estate Agent &bull; Atlanta, Georgia &bull; Portfolio demonstration project</p>
+  </footer>
+
+  <!-- ── Chat Bubble ── -->
+  <button id="chat-bubble" aria-label="Open chat assistant" title="Chat with our AI assistant">
+    <span id="bubble-icon">💬</span>
+  </button>
+
+  <!-- ── Chat Window ── -->
+  <div id="chat-window" role="dialog" aria-label="Marcus Webb Real Estate Chat Assistant">
+    <div class="chat-header">
+      <div class="chat-avatar">MW</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Marcus Webb Real Estate</div>
+        <div class="chat-header-status">
+          <span class="status-dot"></span>
+          AI Assistant &bull; Available 24/7
+        </div>
+      </div>
+      <button class="chat-close" id="chat-close-btn" aria-label="Close chat">✕</button>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div class="quick-replies" id="quick-replies">
+      <button class="quick-reply-btn">View listings under $450k</button>
+      <button class="quick-reply-btn">Best areas for families</button>
+      <button class="quick-reply-btn">How does buying work?</button>
+      <button class="quick-reply-btn">I'm relocating from out of state</button>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea
+        id="chat-input"
+        placeholder="Ask about listings, neighbourhoods, or the buying process…"
+        rows="1"
+        aria-label="Chat message input"
+      ></textarea>
+      <button id="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <!-- ── Chat Logic ── -->
+  <script>
+    // ── Config ──────────────────────────────────────────────────────────────
+    const API_URL = window.location.origin + '/chat';
+
+    // Generate a unique session ID for this browser session
+    const sessionId = 'session_' + Math.random().toString(36).slice(2, 11) + '_' + Date.now();
+
+    // ── DOM refs ─────────────────────────────────────────────────────────────
+    const bubble      = document.getElementById('chat-bubble');
+    const bubbleIcon  = document.getElementById('bubble-icon');
+    const chatWindow  = document.getElementById('chat-window');
+    const closeBtn    = document.getElementById('chat-close-btn');
+    const messagesEl  = document.getElementById('chat-messages');
+    const inputEl     = document.getElementById('chat-input');
+    const sendBtn     = document.getElementById('chat-send');
+    const quickReplies = document.getElementById('quick-replies');
+
+    let isOpen    = false;
+    let isLoading = false;
+    let hasOpened = false;
+
+    // ── Open / close ─────────────────────────────────────────────────────────
+    function openChat() {
+      isOpen = true;
+      chatWindow.classList.add('is-open');
+      bubble.classList.add('is-open');
+      bubbleIcon.textContent = '✕';
+      inputEl.focus();
+
+      if (!hasOpened) {
+        hasOpened = true;
+        setTimeout(() => {
+          addBotMessage("Hi there! I'm the AI assistant for Marcus Webb Real Estate. I can help you explore Atlanta listings, learn about neighbourhoods, or understand how the buying process works in Georgia. What brings you here today?");
+        }, 400);
+      }
+    }
+
+    function closeChat() {
+      isOpen = false;
+      chatWindow.classList.remove('is-open');
+      bubble.classList.remove('is-open');
+      bubbleIcon.textContent = '💬';
+    }
+
+    bubble.addEventListener('click', () => isOpen ? closeChat() : openChat());
+    closeBtn.addEventListener('click', closeChat);
+
+    // ── Quick replies ─────────────────────────────────────────────────────────
+    quickReplies.querySelectorAll('.quick-reply-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sendMessage(btn.textContent);
+        quickReplies.style.display = 'none';
+      });
+    });
+
+    // ── Message helpers ───────────────────────────────────────────────────────
+    function getTime() {
+      return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function addBotMessage(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'msg bot';
+      wrapper.innerHTML = `
+        <div class="msg-bubble">${formatText(text)}</div>
+        <span class="msg-time">${getTime()}</span>
+      `;
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function addUserMessage(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'msg user';
+      wrapper.innerHTML = `
+        <div class="msg-bubble">${escapeHtml(text)}</div>
+        <span class="msg-time">${getTime()}</span>
+      `;
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function showTyping() {
+      const el = document.createElement('div');
+      el.className = 'typing-indicator';
+      el.id = 'typing-indicator';
+      el.innerHTML = `
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      `;
+      messagesEl.appendChild(el);
+      scrollToBottom();
+    }
+
+    function hideTyping() {
+      const el = document.getElementById('typing-indicator');
+      if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // Light markdown: bold, line breaks
+    function formatText(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // ── Send message ──────────────────────────────────────────────────────────
+    async function sendMessage(text) {
+      const msg = (text || inputEl.value).trim();
+      if (!msg || isLoading) return;
+
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+      quickReplies.style.display = 'none';
+      addUserMessage(msg);
+
+      isLoading = true;
+      sendBtn.disabled = true;
+      showTyping();
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg, sessionId }),
+        });
+
+        const data = await res.json();
+        hideTyping();
+
+        if (data.reply) {
+          addBotMessage(data.reply);
+        } else if (data.error) {
+          addBotMessage(data.error);
+        } else {
+          addBotMessage("Sorry, something went wrong. Please try again in a moment.");
+        }
+
+      } catch (err) {
+        hideTyping();
+        addBotMessage("I'm having trouble connecting right now. Please try again or call Marcus directly at (404) 555-0192.");
+      }
+
+      isLoading = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+
+    // ── Input events ──────────────────────────────────────────────────────────
+    sendBtn.addEventListener('click', () => sendMessage());
+
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Auto-resize textarea
+    inputEl.addEventListener('input', () => {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + 'px';
+    });
+  </script>
+
+</body>
+</html>
